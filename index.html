@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRES — Продукты, 3D-игры и ИИ-системы</title>
+  <meta name="description" content="Портфолио DRES: нативные iOS-приложения, голосовые и автономные ИИ-агенты, Telegram SaaS-платформы и мобильные 3D-игры." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Кастомный минималистичный курсор -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Тонкий прогресс-бар прокрутки -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Верхняя навигация -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand magnetic" data-cursor="link" aria-label="На главную">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text wordmark">DRES</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#projects" class="site-nav__link" data-cursor="link">Проекты</a>
+        <a href="#approach" class="site-nav__link" data-cursor="link">Подход</a>
+        <a href="#contact" class="site-nav__link" data-cursor="link">Контакт</a>
+      </nav>
+
+      <div class="site-header__meta">
+        <span class="meta-label">MOSCOW / UTC+3</span>
+        <span class="meta-time" id="liveTime">--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO — Кинетический первый экран -->
+    <section class="hero" aria-label="Первый экран">
+      <!-- [OPTIONAL] Минималистичная motion-анимация фона Hero -->
+      <canvas class="hero-motion-canvas" id="heroMotionCanvas" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__top-row">
+          <div class="hero__index mask-reveal">
+            <span class="mask-reveal__inner">01 / ПОРТФОЛИО &bull; 2026</span>
+          </div>
+          <div class="hero__status mask-reveal">
+            <span class="mask-reveal__inner">
+              <span class="status-dot" aria-hidden="true"></span>
+              ОТКРЫТ К НОВЫМ ПРОДУКТАМ
+            </span>
+          </div>
+        </div>
+
+        <div class="hero__title-wrap" id="heroParallax">
+          <h1 class="hero__title" aria-label="DRES">
+            <span class="hero__line mask-reveal" data-parallax="0.032">
+              <span class="mask-reveal__inner wordmark-hero">DRES</span>
+            </span>
+          </h1>
+          <div class="hero__subtitle-block" data-parallax="0.014">
+            <p class="hero__subtitle mask-reveal">
+              <span class="mask-reveal__inner">
+                Создаю нативные iOS-приложения, голосовых и автономных ИИ-агентов, Telegram SaaS-платформы и мобильные 3D-игры.
+              </span>
+            </p>
+            <div class="hero__actions mask-reveal">
+              <span class="mask-reveal__inner">
+                <a href="#projects" class="btn-minimal magnetic" data-cursor="action">
+                  <span class="btn-minimal__label">Смотреть проекты</span>
+                  <span class="btn-minimal__arrow" aria-hidden="true">&darr;</span>
+                </a>
+                <a href="#contact" class="btn-ghost" data-cursor="link">Написать</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__bottom-grid">
+          <div class="hero__spec">
+            <span class="spec-label">ФОКУС</span>
+            <span class="spec-value">iOS &bull; AI Agents &bull; SaaS &bull; 3D</span>
+          </div>
+          <div class="hero__spec">
+            <span class="spec-label">ПРОЕКТОВ В КАТАЛОГЕ</span>
+            <span class="spec-value">07 реальных кейсов</span>
+          </div>
+          <div class="hero__spec hero__spec--right">
+            <span class="spec-label">СКРОЛЛ</span>
+            <span class="spec-value">&darr; К проектам</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бесконечная бегущая строка (Marquee) -->
+    <section class="marquee-section" aria-label="Технологии и направления">
+      <div class="marquee">
+        <div class="marquee__track" aria-hidden="false">
+          <span class="marquee__item">iOS</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">AI Agents</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">3D Games</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">Telegram SaaS</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">Voice AI</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">UI/UX</span>
+          <span class="marquee__sep">/</span>
+        </div>
+        <div class="marquee__track" aria-hidden="true">
+          <span class="marquee__item">iOS</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">AI Agents</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">3D Games</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">Telegram SaaS</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">Voice AI</span>
+          <span class="marquee__sep">/</span>
+          <span class="marquee__item">UI/UX</span>
+          <span class="marquee__sep">/</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ПРОЕКТЫ -->
+    <section class="projects" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__meta">02 / ИЗБРАННЫЕ ПРОДУКТЫ</div>
+          <h2 class="section-head__title" id="projectsHeading">Проекты</h2>
+          <p class="section-head__count" id="projectsCount">07</p>
+        </div>
+
+        <!-- Минималистичный фильтр по направлениям (скруглённые кнопки) -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Фильтр проектов">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-cursor="link">
+            Все <span class="filter-btn__count">07</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false" data-cursor="link">
+            AI &amp; Агенты <span class="filter-btn__count">03</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="product" role="tab" aria-selected="false" data-cursor="link">
+            iOS &amp; 3D <span class="filter-btn__count">02</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="saas" role="tab" aria-selected="false" data-cursor="link">
+            SaaS &amp; Платформы <span class="filter-btn__count">02</span>
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Проект 1: Smart Home iOS App -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="smart-home"
+            data-category="product"
+            data-cursor="view"
+            aria-label="Открыть кейс Smart Home iOS App"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">01</span>
+              <span class="project-card__tag">iOS / Native App</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <rect x="18" y="12" width="104" height="132" rx="14" stroke="currentColor" stroke-width="1" opacity="0.65" />
+                <line x1="54" y1="22" x2="86" y2="22" stroke="currentColor" stroke-width="1.5" opacity="0.5" />
+                <rect x="29" y="36" width="82" height="42" rx="6" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <circle cx="46" cy="57" r="7" stroke="currentColor" stroke-width="1" />
+                <line x1="60" y1="53" x2="98" y2="53" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                <line x1="60" y1="62" x2="84" y2="62" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <rect x="29" y="88" width="38" height="38" rx="6" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <rect x="73" y="88" width="38" height="38" rx="6" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <circle cx="48" cy="107" r="4.5" fill="currentColor" opacity="0.85" />
+                <circle cx="92" cy="107" r="4.5" stroke="currentColor" stroke-width="1" opacity="0.5" />
+
+                <path d="M122 57 H192 V32 H228" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <path d="M122 78 H228" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <path d="M122 99 H192 V124 H228" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <circle cx="192" cy="78" r="2.5" fill="currentColor" />
+
+                <rect x="228" y="18" width="112" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <text x="247" y="35" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">SBER HOME</text>
+                <rect x="228" y="64" width="112" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <text x="244" y="81" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">YANDEX HOME</text>
+                <rect x="228" y="110" width="112" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <text x="240" y="127" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">HOME ASSIST</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Smart Home iOS App</h3>
+              <p class="project-card__desc">
+                Нативное приложение и локальный сервер для умного дома с тёмным интерфейсом: Sber Home, Яндекс Дом и Home Assistant (установка через Sideload).
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">SwiftUI</span>
+              <span class="pill">Sber Home</span>
+              <span class="pill">Яндекс Дом</span>
+              <span class="pill">Home Assistant</span>
+            </div>
+          </article>
+
+          <!-- Проект 2: Low-Poly 3D City Builder -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="city-builder"
+            data-category="product"
+            data-cursor="view"
+            aria-label="Открыть кейс Low-Poly 3D City Builder"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">02</span>
+              <span class="project-card__tag">3D Game / Mobile</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <polygon points="180,22 292,78 180,134 68,78" stroke="currentColor" stroke-width="0.9" opacity="0.35" />
+                <line x1="124" y1="50" x2="236" y2="106" stroke="currentColor" stroke-width="0.6" opacity="0.22" />
+                <line x1="236" y1="50" x2="124" y2="106" stroke="currentColor" stroke-width="0.6" opacity="0.22" />
+
+                <polygon points="180,26 206,39 180,52 154,39" stroke="currentColor" stroke-width="1" fill="#0A0A0A" />
+                <polygon points="154,39 180,52 180,96 154,83" stroke="currentColor" stroke-width="1" fill="#141414" />
+                <polygon points="206,39 180,52 180,96 206,83" stroke="currentColor" stroke-width="1" fill="#0A0A0A" />
+
+                <polygon points="122,60 144,71 122,82 100,71" stroke="currentColor" stroke-width="0.9" fill="#0A0A0A" />
+                <polygon points="100,71 122,82 122,102 100,91" stroke="currentColor" stroke-width="0.9" fill="#141414" />
+                <polygon points="144,71 122,82 122,102 144,91" stroke="currentColor" stroke-width="0.9" fill="#0A0A0A" />
+
+                <polygon points="238,56 258,66 238,76 218,66" stroke="currentColor" stroke-width="0.9" fill="#0A0A0A" />
+                <polygon points="218,66 238,76 238,100 218,90" stroke="currentColor" stroke-width="0.9" fill="#141414" />
+                <polygon points="258,66 238,76 238,100 258,90" stroke="currentColor" stroke-width="0.9" fill="#0A0A0A" />
+
+                <path d="M52 34 A22 22 0 0 1 96 34" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45" />
+                <circle cx="74" cy="14" r="4" fill="currentColor" opacity="0.85" />
+                <circle cx="152" cy="105" r="2" fill="currentColor" opacity="0.9" />
+                <circle cx="204" cy="112" r="2" fill="currentColor" opacity="0.6" />
+                <text x="276" y="28" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" opacity="0.6">DAY / NIGHT</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Low-Poly 3D City Builder</h3>
+              <p class="project-card__desc">
+                Мобильная инди-игра с живым миром: жители сами носят ресурсы, работает цикл дня и ночи, строительство и экономика поселения.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">Unity / C#</span>
+              <span class="pill">Low-Poly 3D</span>
+              <span class="pill">AI Agents</span>
+              <span class="pill">Mobile</span>
+            </div>
+          </article>
+
+          <!-- Проект 3: Altron Voice Assistant -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="altron-voice"
+            data-category="ai"
+            data-cursor="view"
+            aria-label="Открыть кейс Altron Voice Assistant"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">03</span>
+              <span class="project-card__tag">Voice AI / Edge</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <!-- Аудиоволна + эхоподавление -->
+                <rect x="20" y="64" width="6" height="28" rx="3" fill="currentColor" opacity="0.35" />
+                <rect x="34" y="48" width="6" height="60" rx="3" fill="currentColor" opacity="0.55" />
+                <rect x="48" y="34" width="6" height="88" rx="3" fill="currentColor" opacity="0.85" />
+                <rect x="62" y="54" width="6" height="48" rx="3" fill="currentColor" opacity="0.6" />
+                <rect x="76" y="68" width="6" height="20" rx="3" fill="currentColor" opacity="0.35" />
+
+                <path d="M98 78 H140" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <circle cx="176" cy="78" r="36" stroke="currentColor" stroke-width="1" opacity="0.7" />
+                <circle cx="176" cy="78" r="18" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45" />
+                <text x="155" y="81" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">VOSK</text>
+
+                <path d="M212 78 H248 V38 H266" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <path d="M212 78 H266" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <path d="M212 78 H248 V118 H266" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+
+                <rect x="266" y="25" width="76" height="26" rx="13" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="278" y="41" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">DEEPGRAM</text>
+                <rect x="266" y="65" width="76" height="26" rx="13" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+                <text x="281" y="81" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">LLM BRAIN</text>
+                <rect x="266" y="105" width="76" height="26" rx="13" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="279" y="121" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">SBER/MUS</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Altron Voice Assistant</h3>
+              <p class="project-card__desc">
+                Домашний голосовой ассистент для Raspberry Pi и Mac: оффлайн wake-word, streaming STT Deepgram, эхоподавление AEC, синтез речи и музыка.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">Vosk Offline</span>
+              <span class="pill">Deepgram</span>
+              <span class="pill">ElevenLabs</span>
+              <span class="pill">AEC / VAD</span>
+            </div>
+          </article>
+
+          <!-- Проект 4: Metraix Bot Builder -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="metraix-builder"
+            data-category="saas"
+            data-cursor="view"
+            aria-label="Открыть кейс Metraix Bot Builder"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">04</span>
+              <span class="project-card__tag">Telegram Mini App</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <rect x="24" y="20" width="128" height="116" rx="12" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                <rect x="38" y="34" width="100" height="22" rx="11" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+                <text x="58" y="48" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">MINI APP UI</text>
+                <rect x="38" y="68" width="46" height="52" rx="6" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
+                <rect x="92" y="68" width="46" height="23" rx="6" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
+                <rect x="92" y="97" width="46" height="23" rx="6" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
+
+                <line x1="152" y1="78" x2="210" y2="78" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.5" />
+                <rect x="210" y="26" width="126" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="234" y="43" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">OPENROUTER AI</text>
+                <rect x="210" y="64" width="126" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+                <text x="230" y="81" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">STARS / COINSO</text>
+                <rect x="210" y="102" width="126" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="234" y="119" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">AES-256 VAULT</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Metraix Bot Builder</h3>
+              <p class="project-card__desc">
+                Платформа запуска Telegram-ботов через Mini App: генерация спецификаций через OpenRouter, оплата Stars/Coinso и шифрование токенов.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">Next.js</span>
+              <span class="pill">Python</span>
+              <span class="pill">Supabase</span>
+              <span class="pill">Prisma</span>
+            </div>
+          </article>
+
+          <!-- Проект 5: Telemetrix Analytics -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="telemetrix-saas"
+            data-category="saas"
+            data-cursor="view"
+            aria-label="Открыть кейс Telemetrix Analytics"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">05</span>
+              <span class="project-card__tag">SaaS / Full-Stack</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <line x1="28" y1="126" x2="332" y2="126" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
+                <line x1="28" y1="90" x2="332" y2="90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.2" />
+                <line x1="28" y1="54" x2="332" y2="54" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.2" />
+
+                <polyline
+                  points="32,110 78,96 124,102 170,68 216,74 262,40 318,28"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  opacity="0.9"
+                />
+                <circle cx="170" cy="68" r="3.5" fill="#0A0A0A" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="262" cy="40" r="3.5" fill="#0A0A0A" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="318" cy="28" r="4" fill="currentColor" />
+
+                <rect x="42" y="102" width="14" height="24" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.3" />
+                <rect x="88" y="88" width="14" height="38" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.3" />
+                <rect x="134" y="94" width="14" height="32" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.3" />
+                <rect x="180" y="64" width="14" height="62" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.35" />
+                <rect x="226" y="70" width="14" height="56" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.35" />
+                <rect x="272" y="42" width="14" height="84" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.45" />
+                <text x="32" y="28" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace" opacity="0.65">ER / REACH / GROWTH</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Telemetrix Analytics</h3>
+              <p class="project-card__desc">
+                Full-stack SaaS для глубокой аналитики Telegram-каналов: дашборды, метрики вовлечённости, тарифы и API на Next.js, Express и PostgreSQL.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">Next.js</span>
+              <span class="pill">Express</span>
+              <span class="pill">PostgreSQL</span>
+              <span class="pill">Prisma</span>
+            </div>
+          </article>
+
+          <!-- Проект 6: AI Hub Multi-Model Platform -->
+          <article
+            class="project-card reveal"
+            tabindex="0"
+            role="button"
+            data-project="ai-hub"
+            data-category="ai"
+            data-cursor="view"
+            aria-label="Открыть кейс AI Hub Multi-Model Platform"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">06</span>
+              <span class="project-card__tag">AI / Multi-Model</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 156" class="wireframe-svg" fill="none">
+                <rect x="18" y="62" width="68" height="32" rx="16" stroke="currentColor" stroke-width="1" opacity="0.7" />
+                <text x="33" y="81" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">PROMPT</text>
+
+                <polygon points="154,48 186,78 154,108 122,78" stroke="currentColor" stroke-width="1" fill="#0F0F0F" />
+                <text x="137" y="81" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">ROUTE</text>
+
+                <line x1="86" y1="78" x2="122" y2="78" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
+                <path d="M186 78 H216 V32 H242" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <path d="M186 78 H242" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <path d="M186 78 H216 V124 H242" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+
+                <rect x="242" y="18" width="100" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+                <text x="258" y="35" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">10+ LLMS</text>
+                <rect x="242" y="64" width="100" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.78" />
+                <text x="255" y="81" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">DALL-E/SDXL</text>
+                <rect x="242" y="110" width="100" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+                <text x="260" y="127" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">PDF / RAG</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">AI Hub Multi-Model Platform</h3>
+              <p class="project-card__desc">
+                Единая платформа и бот с гибридной маршрутизацией 10+ моделей (OpenRouter + прямые API), генерацией изображений, разбором PDF и биллингом.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">OpenRouter</span>
+              <span class="pill">SQLAlchemy</span>
+              <span class="pill">DALL-E 3</span>
+              <span class="pill">SDXL</span>
+            </div>
+          </article>
+
+          <!-- Проект 7: Autonomous AI SysAdmin Agent -->
+          <article
+            class="project-card project-card--wide reveal"
+            tabindex="0"
+            role="button"
+            data-project="ai-sysadmin"
+            data-category="ai"
+            data-cursor="view"
+            aria-label="Открыть кейс Autonomous AI SysAdmin Agent"
+          >
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__top">
+              <span class="project-card__num">07</span>
+              <span class="project-card__tag">Autonomous Agent / Ops</span>
+              <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+            </div>
+
+            <div class="project-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 640 120" class="wireframe-svg" fill="none">
+                <rect x="18" y="34" width="128" height="52" rx="26" stroke="currentColor" stroke-width="1" opacity="0.7" />
+                <text x="41" y="63" fill="currentColor" font-size="9" font-family="JetBrains Mono, monospace">TELEGRAM CMD</text>
+
+                <line x1="146" y1="60" x2="210" y2="60" stroke="currentColor" stroke-width="0.9" opacity="0.5" />
+                <rect x="210" y="24" width="176" height="72" rx="14" stroke="currentColor" stroke-width="1.1" opacity="0.85" />
+                <text x="242" y="56" fill="currentColor" font-size="9.5" font-family="JetBrains Mono, monospace">AUTONOMOUS CORE</text>
+                <text x="244" y="74" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" opacity="0.55">MEMORY &bull; SCHEDULER</text>
+
+                <path d="M386 60 H436 V26 H466" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <path d="M386 60 H466" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <path d="M386 60 H436 V94 H466" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+
+                <rect x="466" y="12" width="150" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="498" y="29" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">DOCKER / OPS</text>
+                <rect x="466" y="46" width="150" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+                <text x="494" y="63" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">FILES / MAIL</text>
+                <rect x="466" y="80" width="150" height="28" rx="14" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+                <text x="492" y="97" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace">MONITORING</text>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Autonomous AI SysAdmin Agent</h3>
+              <p class="project-card__desc">
+                Персональный автономный AI-администратор в Telegram (в духе OpenClaw и Hermes Agent): управляет сервером, Docker-контейнерами, почтой, файлами, расписаниями и мониторингом с долговременной памятью.
+              </p>
+            </div>
+
+            <div class="project-card__footer">
+              <span class="pill">Autonomous Agent</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Long-Term Memory</span>
+              <span class="pill">Telegram</span>
+              <span class="pill">Python</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ПОДХОД / О СЕБЕ -->
+    <section class="approach" id="approach" aria-labelledby="approachHeading">
+      <div class="container">
+        <div class="approach__grid reveal">
+          <div class="approach__label">
+            <span class="section-head__meta">03 / ПОДХОД И О СЕБЕ</span>
+          </div>
+          <div class="approach__content">
+            <h2 class="approach__title" id="approachHeading">
+              Собираю продукты, которые работают с первого дня — без визуального шума и лишней сложности.
+            </h2>
+            <p class="approach__text">
+              Делаю фокус на быстрые рабочие прототипы, чистый минималистичный интерфейс и новые технологии на стыке iOS-разработки, 3D и автономных ИИ-систем. Каждый проект — это законченный инструмент: от архитектуры и логики до ощутимого отклика на экране.
+            </p>
+            <div class="approach__metrics">
+              <div class="metric">
+                <span class="metric__value">60 FPS</span>
+                <span class="metric__label">Плавность и отклик UI</span>
+              </div>
+              <div class="metric">
+                <span class="metric__value">End-to-End</span>
+                <span class="metric__label">От прототипа до релиза</span>
+              </div>
+              <div class="metric">
+                <span class="metric__value">Zero Noise</span>
+                <span class="metric__label">Функциональный минимализм</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 04. ФУТЕР -->
+  <footer class="site-footer" id="contact" aria-label="Контакты">
+    <div class="container">
+      <div class="footer__top reveal">
+        <span class="section-head__meta">04 / КОНТАКТ</span>
+        <h2 class="footer__cta">
+          <a href="mailto:trofimzivilik14@gmail.com" class="footer__cta-link" data-cursor="action">
+            ОБСУДИМ<br />ПРОЕКТ <span class="footer__cta-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </h2>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__links">
+          <a href="https://t.me/dreskot4" target="_blank" rel="noopener noreferrer" class="footer__link" data-cursor="link">
+            <span>Telegram @dreskot4</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://github.com/Trofim-programming" target="_blank" rel="noopener noreferrer" class="footer__link" data-cursor="link">
+            <span>GitHub</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="mailto:trofimzivilik14@gmail.com" class="footer__link" data-cursor="link">
+            <span>trofimzivilik14@gmail.com</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <div class="footer__copy">
+          <span>&copy; 2026 <span class="wordmark">DRES</span></span>
+          <span class="footer__sep">&bull;</span>
+          <span>SWISS MONOCHROME</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Шторка / Модальное окно детального описания проекта -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside
+    class="project-drawer"
+    id="projectDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="drawerTitle"
+  >
+    <div class="project-drawer__header">
+      <span class="project-drawer__index" id="drawerIndex">01 / КЕЙС</span>
+      <button
+        type="button"
+        class="project-drawer__close"
+        id="drawerClose"
+        data-cursor="action"
+        aria-label="Закрыть описание проекта"
+      >
+        <span>ЗАКРЫТЬ</span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="project-drawer__body">
+      <div class="project-drawer__tag" id="drawerTag">iOS / Native App</div>
+      <h2 class="project-drawer__title" id="drawerTitle">Smart Home iOS App</h2>
+      <p class="project-drawer__lead" id="drawerLead"></p>
+
+      <div class="project-drawer__meta-grid" id="drawerMeta"></div>
+
+      <div class="project-drawer__section">
+        <h3 class="project-drawer__subtitle">Ключевые особенности</h3>
+        <ul class="project-drawer__list" id="drawerFeatures"></ul>
+      </div>
+
+      <div class="project-drawer__section">
+        <h3 class="project-drawer__subtitle">Технологии и интеграции</h3>
+        <div class="project-drawer__pills" id="drawerStack"></div>
+      </div>
+    </div>
+
+    <div class="project-drawer__footer">
+      <button type="button" class="drawer-nav-btn" id="drawerPrev" data-cursor="link">
+        &larr; Предыдущий
+      </button>
+      <button type="button" class="drawer-nav-btn" id="drawerNext" data-cursor="link">
+        Следующий &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
