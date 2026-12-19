@@ -96,6 +96,35 @@ button {
   padding-right: var(--gutter);
 }
 
+/* Crisp inline monochrome SVG icons (prevents iOS Color Emoji fallback) */
+.ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.ui-icon--xs {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-icon--sm {
+  width: 15px;
+  height: 15px;
+}
+
+.ui-icon--cta {
+  width: 0.76em;
+  height: 0.76em;
+  transform: translateY(-0.06em);
+}
+
+.spec-value--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .wordmark {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1305,6 +1334,9 @@ body.is-loaded .hero-motion-canvas {
 }
 
 .drawer-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-ui);
   font-size: 12px;
   letter-spacing: 0.06em;
