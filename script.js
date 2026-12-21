@@ -53,28 +53,28 @@
         'Строительная сетка, цепочки производства и балансировка ресурсов с удобным сенсорным управлением.',
         'Оптимизированная low-poly геометрия для стабильного фреймрейта на смартфонах.'
       ],
-      stack: ['Unity', 'C#', 'Low-Poly 3D', 'AI Agents', 'Day/Night Cycle', 'Mobile Optimization']
+      stack: ['Godot', 'GDScript', 'Low-Poly 3D', 'AI Agents', 'Day/Night Cycle', 'Mobile Optimization']
     },
     {
-      id: 'altron-voice',
+      id: 'synth-studio',
       index: '03 / КЕЙС',
-      tag: 'Voice AI / Edge',
-      title: 'Altron Voice Assistant',
+      tag: 'AI Studio / PWA',
+      title: 'Synth AI Studio',
       lead:
-        'Быстрый серверный голосовой ассистент для умного дома, оптимизированный под Raspberry Pi и macOS. Локальный wake-word без отправки аудио в облако, потоковое распознавание речи и управление музыкой и светом.',
+        'Мобильная AI-студия в формате PWA с единым тёмным интерфейсом для чата, живого голосового общения и генерации изображений. Работает через serverless API на Vercel с поддержкой нескольких провайдеров и push-уведомлений.',
       meta: [
-        { label: 'Платформа', value: 'Raspberry Pi / macOS' },
-        { label: 'Архитектура', value: 'Offline Wake + Streaming STT' },
-        { label: 'Роль', value: 'Audio DSP, Backend, AI' },
-        { label: 'Отклик', value: '< 50 мс локально' }
+        { label: 'Формат', value: 'Mobile-first PWA' },
+        { label: 'Фронтенд', value: 'React / TypeScript / Vite' },
+        { label: 'Модели', value: 'DeepSeek, Qwen, Gemini+' },
+        { label: 'Бэкенд', value: 'Vercel Serverless API' }
       ],
       features: [
-        'Оффлайн-распознавание ключевого слова «Альтрон» на базе Vosk с нагрузкой на CPU менее 2–3%.',
-        'Потоковый Deepgram STT (nova-3 / nova-2) с автоматическим фолбэком: Streaming → REST → Groq → Vosk.',
-        'Обработка аудио во время музыки: эхоподавление (AEC NLMS), фильтр 85 Гц, шумоподавление, WebRTC VAD и audio ducking.',
-        'Интеграция с Яндекс Музыкой, Sber Home, синтезом речи ElevenLabs/Silero и режимом продолжения диалога.'
+        'Мультимодельный чат с поддержкой Markdown, кода и анализа изображений (Polza AI и Google Gemini).',
+        'Живой голосовой режим Google Gemini Live поверх WebSocket audio с эфемерными токенами.',
+        'Генерация изображений (Gemini Nano Banana 3, GPT-5.4 Image 2) с выбором пропорций, стилей и встроенной библиотекой.',
+        'Изолированная авторизация, локальное хранение истории и Web Push уведомления.'
       ],
-      stack: ['Python', 'Vosk', 'Deepgram SDK', 'ElevenLabs', 'Silero TTS', 'WebRTC VAD', 'Sber Home']
+      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PWA', 'Gemini Live', 'Polza AI', 'Vercel API', 'Web Push']
     },
     {
       id: 'metraix-builder',
@@ -139,25 +139,25 @@
       stack: ['Python', 'OpenRouter', 'SQLAlchemy', 'Alembic', 'DALL-E 3', 'SDXL', 'Async IO']
     },
     {
-      id: 'ai-sysadmin',
+      id: 'lifebox-pwa',
       index: '07 / КЕЙС',
-      tag: 'Autonomous Agent / Ops',
-      title: 'Autonomous AI SysAdmin Agent',
+      tag: 'AI Organizer / PWA',
+      title: 'Lifebox',
       lead:
-        'Персональный автономный AI-агент и системный администратор, построенный по принципам OpenClaw и Hermes Agent. Работает через Telegram, управляет серверами, контейнерами и задачами с долговременной памятью.',
+        'Личный органайзер с нулевым трением в формате PWA: задачи, встречи, питание, идеи и заметки добавляются через одну строку ввода или голосом. Встроенный ИИ сам раскладывает записи по категориям, считает КБЖУ по фото и отвечает на вопросы по личной истории.',
       meta: [
-        { label: 'Тип', value: 'Autonomous AI Agent' },
-        { label: 'Интерфейс', value: 'Telegram' },
-        { label: 'Среда', value: 'Docker / systemd' },
-        { label: 'Память', value: 'Долговременный контекст' }
+        { label: 'Формат', value: 'Local-First PWA' },
+        { label: 'Стек', value: 'Vanilla JS / CSS / HTML' },
+        { label: 'Голос', value: 'Gemini Live WebSocket' },
+        { label: 'Провайдеры', value: 'Gemini / OpenAI / Claude' }
       ],
       features: [
-        'Удалённое управление сервером, Docker-контейнерами, файлами, почтой и расписаниями через естественный язык.',
-        'Фоновый мониторинг состояния систем и уведомления о событиях в реальном времени.',
-        'Расширяемая система навыков (skills) и долговременная память для накопления контекста о пользователе и инфраструктуре.',
-        'Изолированное развёртывание через Docker Compose или systemd-сервис.'
+        'Умный парсинг текста в структурированные сущности (task, event, food, idea, note) с локальным фолбэком без интернета.',
+        'Оценка еды по фото: сжатие изображений на клиенте, расчёт веса порции, калорий и БЖУ прямо в ленту дня.',
+        'Двунаправленный голосовой режим Gemini Live (16/24 kHz PCM) с function calling для добавления и поиска записей в реальном времени.',
+        'Режим вопросов «?» по сохранённым записям, фильтрация по категориям и гибкое подключение API-ключа или собственного прокси.'
       ],
-      stack: ['Python', 'Autonomous Agents', 'Docker', 'Telegram Bot API', 'Skills System', 'Long-Term Memory']
+      stack: ['Vanilla JS', 'PWA', 'Service Worker', 'Gemini Live', 'Function Calling', 'Vision / КБЖУ', 'Local-First']
     }
   ];
 
